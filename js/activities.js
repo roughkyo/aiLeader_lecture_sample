@@ -598,7 +598,7 @@ export async function mountActivities(reader, level, { getLang } = {}) {
   const bodyText = readBodyText(reader);
   const ctx = {
     level,
-    getLang: () => (level === 'multicultural' ? getLang?.() ?? null : null),
+    getLang: () => getLang?.() ?? null,   // 언어 지원이 켜져 있을 때만 언어 코드, 꺼져 있으면 null
     getBody: () => bodyText,
   };
 
